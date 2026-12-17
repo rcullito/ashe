@@ -70,6 +70,17 @@ dx bundle --release --platform web --base-path ashe --out-dir ../dist
 The site is the contents of `dist/public`. `--base-path` must match the path the
 site is served under.
 
+## Installing on a phone
+
+Open the deployed site, then:
+
+- iPhone (Safari): Share → "Add to Home Screen".
+- Android (Chrome): menu → "Add to Home screen" or "Install app".
+
+The icon opens the app full-screen, without the browser's bars. The manifest
+and icons that make this work are in `web/public`, and the page links to them
+from the `Head` component in `web/src/main.rs`.
+
 ## Command line
 
 From the repository root:
@@ -138,7 +149,8 @@ Place search uses [Photon](https://photon.komoot.io).
 
 - `src/`: the library (`valhalla.rs`, `rewrite.rs`, `guidance.rs`) and the
   command-line program (`main.rs`).
-- `web/`: the Dioxus browser app, which uses the library.
+- `web/`: the Dioxus browser app, which uses the library. `web/public` holds
+  files copied to the site root as they are.
 - `tests/`: tests and the saved Valhalla responses they run against.
 
 ## Limits
@@ -147,8 +159,9 @@ Place search uses [Photon](https://photon.komoot.io).
   only the simulated drive has been run in a browser.
 - The app asks the browser to keep the screen awake, but this has not been
   checked on a phone.
-- There is no voice, and the app cannot be installed to a phone's home screen
-  yet.
+- Installing to a home screen has not been checked on a phone.
+- There is no voice.
+- It needs a connection: nothing works offline.
 - Only U-turns are reworded.
 - It depends on OpenStreetMap drawing a divided road as two one-way roads.
   Where a divided road is mapped as a single line, ashe cannot know about the

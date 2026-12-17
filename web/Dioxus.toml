@@ -1,0 +1,6 @@
+[application]
+# Files here are copied to the site root as they are: the manifest and icons.
+public_dir = "public"
+
+[web.app]
+title = "ashe"

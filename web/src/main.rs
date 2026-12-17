@@ -287,6 +287,15 @@ fn Head() -> Element {
     rsx! {
         document::Title { "ashe" }
         document::Style { {CSS} }
+        // What lets a phone add the page to its home screen as a full-screen
+        // app. The files are in `public/`; the paths are relative so they work
+        // under any base path.
+        document::Link { rel: "manifest", href: "manifest.json" }
+        document::Link { rel: "icon", href: "icon-192.png" }
+        document::Link { rel: "apple-touch-icon", href: "apple-touch-icon.png" }
+        document::Meta { name: "mobile-web-app-capable", content: "yes" }
+        document::Meta { name: "apple-mobile-web-app-capable", content: "yes" }
+        document::Meta { name: "apple-mobile-web-app-title", content: "ashe" }
     }
 }
 
