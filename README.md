@@ -152,6 +152,7 @@ Place search uses [Photon](https://photon.komoot.io).
 - `web/`: the Dioxus browser app, which uses the library. `web/public` holds
   files copied to the site root as they are.
 - `tests/`: tests and the saved Valhalla responses they run against.
+- `docs/`: notes that are not part of the app, such as the self-hosting plan.
 
 ## Limits
 
@@ -168,6 +169,7 @@ Place search uses [Photon](https://photon.komoot.io).
   median.
 - It describes the manoeuvre; it does not know whether the turn is legal or safe.
 - Requests go to the public demo server at `valhalla1.openstreetmap.de`, which
-  is for light testing only.
+  is for light testing only. [docs/self-hosting.md](docs/self-hosting.md) is an
+  untested plan for running your own.
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
