@@ -1,0 +1,4 @@
+# dx wraps rustc itself and fails when another wrapper (such as a globally
+# configured sccache) is in front of it.
+[build]
+rustc-wrapper = ""

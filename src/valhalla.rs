@@ -1,9 +1,43 @@
-//! The subset of Valhalla's `/route` and `/trace_attributes` responses we read.
+//! The subset of Valhalla's `/route` and `/trace_attributes` API we use.
 
 use serde::Deserialize;
+use serde_json::{json, Value};
 
+use crate::Point;
+
+/// Public demo server. Fine for prototyping, not for real traffic.
+pub const SERVER: &str = "https://valhalla1.openstreetmap.de";
+
+pub const DESTINATION: u8 = 4;
+pub const DESTINATION_RIGHT: u8 = 5;
+pub const DESTINATION_LEFT: u8 = 6;
 pub const UTURN_RIGHT: u8 = 12;
 pub const UTURN_LEFT: u8 = 13;
+
+/// Body for `/route`. `heading` is the compass direction of travel at `from`;
+/// without it the route may set off either way along the road.
+pub fn route_request(from: Point, heading: Option<f64>, to: Point) -> Value {
+    let mut origin = json!({ "lat": from.lat, "lon": from.lon });
+    if let Some(heading) = heading {
+        origin["heading"] = json!(heading.round());
+        origin["heading_tolerance"] = json!(45);
+    }
+    json!({
+        "locations": [origin, { "lat": to.lat, "lon": to.lon }],
+        "costing": "auto",
+        "units": "miles",
+    })
+}
+
+/// Body for `/trace_attributes`, asking for the edges under a route's shape.
+pub fn trace_request(shape: &str) -> Value {
+    json!({
+        "encoded_polyline": shape,
+        "shape_match": "edge_walk",
+        "costing": "auto",
+        "units": "miles",
+    })
+}
 
 #[derive(Debug, Deserialize)]
 pub struct RouteResponse {
@@ -44,6 +78,18 @@ impl Maneuver {
 pub struct TraceAttributes {
     pub edges: Vec<Edge>,
     pub shape: String,
+}
+
+impl TraceAttributes {
+    /// The edges, provided they can be matched to `leg`'s maneuvers. Matching
+    /// is by shape index, which only holds when both describe the same polyline.
+    pub fn edges_for(&self, leg: &Leg) -> &[Edge] {
+        if self.shape == leg.shape {
+            &self.edges
+        } else {
+            &[]
+        }
+    }
 }
 
 /// One road segment of the path, before Valhalla groups segments into maneuvers.
